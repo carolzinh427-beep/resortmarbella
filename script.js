@@ -101,8 +101,7 @@
   const htmlEl = document.documentElement;
   const bodyEl = document.body;
   const navbar = document.getElementById("navbar");
-  const langToggle = document.getElementById("langToggle");
-  const langToggleLabel = document.getElementById("langToggleLabel");
+  const langButtons = document.querySelectorAll("[data-lang]");
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
   const bookingForm = document.getElementById("bookingForm");
@@ -144,7 +143,11 @@
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute("content", dict.pageDescription);
 
-      if (langToggleLabel) langToggleLabel.textContent = dict.langButton;
+      langButtons.forEach((btn) => {
+        const isActive = btn.getAttribute("data-lang") === lang;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -176,30 +179,45 @@
     saveLang(lang);
   }
 
-  // Language switcher
-  if (langToggle) {
-    langToggle.addEventListener("click", () => {
-      const nextLang = currentLang === "en" ? "ar" : "en";
-      applyLanguage(nextLang, true);
+  // Language switcher (EN / العربية)
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetLang = btn.getAttribute("data-lang");
+      if (targetLang && targetLang !== currentLang) {
+        applyLanguage(targetLang, true);
+      }
     });
-  }
+  });
 
-  // Mobile menu toggle
-  function closeMobileMenu() {
+  // Full-screen glass mobile menu toggle
+  function setMobileMenu(open) {
     if (!menuToggle || !mobileMenu) return;
-    menuToggle.setAttribute("aria-expanded", "false");
-    mobileMenu.hidden = true;
+    menuToggle.setAttribute("aria-expanded", String(open));
+    mobileMenu.classList.toggle("is-open", open);
+    mobileMenu.setAttribute("aria-hidden", String(!open));
+    bodyEl.classList.toggle("menu-open", open);
   }
 
   if (menuToggle && mobileMenu) {
     menuToggle.addEventListener("click", () => {
-      const expanded = menuToggle.getAttribute("aria-expanded") === "true";
-      menuToggle.setAttribute("aria-expanded", String(!expanded));
-      mobileMenu.hidden = expanded;
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      setMobileMenu(!isOpen);
     });
 
     mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", closeMobileMenu);
+      link.addEventListener("click", () => setMobileMenu(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileMenu.classList.contains("is-open")) {
+        setMobileMenu(false);
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768 && mobileMenu.classList.contains("is-open")) {
+        setMobileMenu(false);
+      }
     });
   }
 

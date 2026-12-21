@@ -32,9 +32,10 @@
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
-          <span class="lang-toggle-label" id="langToggleLabel">العربية</span>
-        </button>
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-option is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-option" data-lang="ar" aria-pressed="false">العربية</button>
+        </div>
 
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu">
           <span class="menu-bar"></span>
@@ -43,14 +44,21 @@
         </button>
       </div>
     </div>
+  </header>
 
-    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+  <!-- Full-screen Glass Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu-nav" aria-label="Mobile navigation">
       <a href="#stays" class="mobile-link" data-i18n="navStays">Our Stays</a>
       <a href="#booking" class="mobile-link" data-i18n="navBook">Reserve</a>
       <a href="#social" class="mobile-link" data-i18n="navSocial">Platforms</a>
       <a href="#location" class="mobile-link" data-i18n="navLocation">Location</a>
     </nav>
-  </header>
+    <div class="mobile-lang-switcher" role="group" aria-label="Language">
+      <button type="button" class="lang-option is-active" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-option" data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
 
   <main>
     <!-- Hero Section -->
