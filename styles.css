@@ -477,6 +477,16 @@ html[dir="rtl"] .hero-title {
   background-color: var(--teal-dark);
 }
 
+.btn-sun {
+  background-color: var(--sun);
+  color: var(--text-dark);
+}
+
+.btn-sun:hover,
+.btn-sun:focus-visible {
+  background-color: #E5A225;
+}
+
 .btn-hero {
   min-height: 44px;
   padding: 0 22px;
@@ -1105,6 +1115,225 @@ html[dir="rtl"] .section-title {
 }
 
 /* ==========================================================================
+   Dedicated Stay Pages (Marbella 1, 2, 3) & Notices Modal
+   ========================================================================== */
+
+.stay-hero {
+  position: relative;
+  min-height: 58svh;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: calc(var(--nav-height) + 32px);
+  padding-bottom: 48px;
+  overflow: hidden;
+  background-color: var(--text-dark);
+}
+
+.stay-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.stay-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.stay-hero-meta {
+  color: var(--bg-cream);
+  font-size: 0.96rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.stay-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stay-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stay-photo-box {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--border-sand);
+  background-color: var(--bg-sand);
+}
+
+.stay-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stay-details-card {
+  background-color: var(--surface-white);
+  border: 1.5px solid var(--border-sand);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+}
+
+.stay-capacity-bar {
+  display: inline-block;
+  background-color: var(--sun);
+  color: var(--text-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+
+.stay-details-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.stay-details-list li {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border-inline-start: 4px solid var(--teal);
+}
+
+.rates-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.rate-card {
+  background-color: var(--surface-white);
+  border: 1.5px solid var(--border-sand);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 4px solid var(--coral);
+}
+
+.rate-group {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.rate-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.rate-price {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--coral-dark);
+  margin-top: 4px;
+}
+
+/* Notices Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(19, 78, 74, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  background-color: var(--bg-cream);
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+}
+
+.modal-title {
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+}
+
+html[dir="rtl"] .modal-title {
+  font-family: var(--font-ar);
+  font-weight: 800;
+}
+
+.notices-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.notice-item {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-sand);
+  border-inline-start: 4px solid var(--sun);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.notice-item-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.notice-item-value {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* ==========================================================================
    Responsive Breakpoints (Mobile-First -> Tablet -> Desktop)
    ========================================================================== */
 
@@ -1143,9 +1372,21 @@ html[dir="rtl"] .section-title {
     padding: 10px;
     border-radius: 22px;
   }
+
+  .rates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stay-details-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 768px) {
+  .stay-photos-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
   .nav-links {
     display: flex;
   }

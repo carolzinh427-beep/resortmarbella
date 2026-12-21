@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF3E3">
+  <meta name="description" content="Marbella 2 at Marbella Resort in Al Ain, Abu Dhabi. 2 en-suite bedrooms, spacious living room, men's majlis, private pool, rates and WhatsApp booking.">
+  <title>Marbella 2 | Marbella Resort Al Ain</title>
+
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-stay-id="marbella-2">
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="Marbella Resort Home">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.jpg" alt="Marbella Resort" class="brand-logo" width="44" height="44">
+        </span>
+        <span class="brand-name" data-i18n="brandName">Marbella Resort</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
+        <a href="#details" class="nav-link" data-i18n="navDetails">Details</a>
+        <a href="#prices" class="nav-link" data-i18n="navPrices">Prices</a>
+        <a href="#reserve" class="nav-link" data-i18n="navBook">Reserve</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-option is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-option" data-lang="ar" aria-pressed="false">العربية</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+      <a href="index.html" class="mobile-link" data-i18n="navHome">Home</a>
+      <a href="#details" class="mobile-link" data-i18n="navDetails">Details</a>
+      <a href="#prices" class="mobile-link" data-i18n="navPrices">Prices</a>
+      <a href="#reserve" class="mobile-link" data-i18n="navBook">Reserve</a>
+    </nav>
+    <div class="mobile-lang-switcher" role="group" aria-label="Language">
+      <button type="button" class="lang-option is-active" data-lang="en" aria-pressed="true">English</button>
+      <button type="button" class="lang-option" data-lang="ar" aria-pressed="false">العربية</button>
+    </div>
+  </div>
+
+  <main class="stay-page-main">
+    <section class="stay-hero">
+      <img src="assets/stay-2.jpg" alt="Marbella 2 Living Area" class="stay-hero-bg">
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="container stay-hero-content">
+        <h1 class="hero-title" id="stayTitle">Marbella 2</h1>
+        <p class="stay-hero-meta" id="stayLocation">Al Ain, Al Dhahirah Area / Al Wagan Road</p>
+        <div class="stay-hero-actions">
+          <a href="#reserve" class="btn btn-coral btn-hero" data-i18n="navBook">Reserve</a>
+          <button type="button" class="btn btn-sun btn-hero" id="noticesOpenBtn" data-i18n="noticesBtn">Important Notices</button>
+          <a href="index.html#stays" class="btn btn-teal btn-hero" data-i18n="backHome">All Stays</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="details">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="detailsTitle">Details</h2>
+
+        <div class="stay-photos-grid reveal">
+          <div class="stay-photo-box">
+            <img src="assets/stay-2.jpg" alt="Marbella 2 Lounge" loading="lazy">
+          </div>
+          <div class="stay-photo-box">
+            <img src="assets/gallery-4.jpg" alt="Marbella 2 Pool and Play Area" loading="lazy">
+          </div>
+          <div class="stay-photo-box">
+            <img src="assets/gallery-2.jpg" alt="Marbella 2 Evening Arch" loading="lazy">
+          </div>
+          <div class="stay-photo-box">
+            <img src="assets/gallery-5.jpg" alt="Marbella 2 Outdoor Seating" loading="lazy">
+          </div>
+        </div>
+
+        <div class="stay-details-card reveal">
+          <div class="stay-capacity-bar">
+            <span id="stayCapacity">Up to 30 guests</span>
+          </div>
+          <ul class="stay-details-list" id="featuresList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-sand" id="prices">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal" data-i18n="pricesTitle">Prices</h2>
+        <div class="rates-grid reveal" id="ratesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-cream" id="reserve">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal" data-i18n="bookingTitle">Check Availability and Book</h2>
+
+        <form class="booking-form reveal" id="stayBookingForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field form-field-full">
+              <label for="packageSelect" class="form-label" data-i18n="labelPackage">Booking Type</label>
+              <select id="packageSelect" name="package" class="form-control" required></select>
+            </div>
+
+            <div class="form-field">
+              <label for="checkIn" class="form-label" data-i18n="labelCheckIn">Check-in Date</label>
+              <input type="date" id="checkIn" name="checkIn" class="form-control" required>
+            </div>
+
+            <div class="form-field">
+              <label for="checkOut" class="form-label" data-i18n="labelCheckOut">Check-out Date</label>
+              <input type="date" id="checkOut" name="checkOut" class="form-control" required>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="guests" class="form-label" data-i18n="labelGuests">Guests (Max 30)</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="guestsMinus" aria-label="Decrease guests">-</button>
+                <input type="number" id="guests" name="guests" class="stepper-input" value="8" min="1" max="30" required>
+                <button type="button" class="stepper-btn" id="guestsPlus" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-coral btn-submit" data-i18n="submitBooking">Confirm via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="noticesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modalTitle" data-i18n="modalTitle">Important Notices</h2>
+      <ul class="notices-list" id="noticesList"></ul>
+      <button type="button" class="btn btn-teal btn-card" id="noticesCloseBtn" data-i18n="modalClose">Close</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-accent" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-wrap">
+          <img src="assets/logo.jpg" alt="Marbella Resort" class="footer-logo" width="40" height="40" loading="lazy">
+        </span>
+        <span class="footer-place" data-i18n="footerPlace">Al Ain, Abu Dhabi</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footerLicense">Licensed by DCT Abu Dhabi</span>
+        <span data-i18n="footerCopy">© 2026 Marbella Resort</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/971566222566" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp" data-i18n-aria="waAria">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path fill="#FFFFFF" d="M16.01 4C9.38 4 4 9.38 4 16.01c0 2.12.55 4.18 1.6 6L4 28l6.18-1.58a11.96 11.96 0 0 0 5.83 1.5h.01c6.62 0 12-5.38 12-12.01C28.02 9.38 22.64 4 16.01 4zm6.99 17.07c-.29.83-1.71 1.59-2.37 1.69-.6.09-1.38.13-2.23-.14-.52-.17-1.18-.39-2.03-.76-3.57-1.54-5.9-5.15-6.08-5.39-.18-.24-1.45-1.93-1.45-3.68 0-1.75.92-2.61 1.24-2.97.33-.35.71-.44.95-.44.24 0 .47 0 .68.01.22.01.51-.08.8.61.3.71 1.01 2.46 1.1 2.64.09.18.15.38.03.62-.12.24-.18.38-.36.59-.18.21-.38.46-.53.62-.18.18-.36.37-.15.73.21.35.92 1.52 1.98 2.46 1.36 1.21 2.51 1.59 2.87 1.77.35.18.56.15.77-.09.21-.24.89-1.04 1.13-1.39.24-.35.47-.3.8-.18.33.12 2.07.98 2.43 1.16.35.18.59.27.68.41.09.15.09.86-.21 1.69z"></path>
+    </svg>
+  </a>
+
+  <script src="stay-page.js"></script>
+</body>
+</html>
