@@ -33,6 +33,13 @@
       labelGuests: "Guests",
       submitBooking: "Book via WhatsApp",
       galleryTitle: "Gallery",
+      reviewsTitle: "What Our Guests Say",
+      reviewGuest: "Verified Guest",
+      review1: "The place is truly beautiful, spacious, and comfortable. The seating areas, hospitality, cleanliness, and organization are unmatched. We will definitely come back.",
+      review2: "Thank you for such a wonderful chalet. Everyone keeps asking about it.",
+      review3: "Thank you so much for everything. We will certainly be returning guests.",
+      review4: "One of the finest and most elegant resorts I have ever visited. The organization, decor, and hospitality are exceptional. Everything exceeded expectations.",
+      review5: "The place is really nice and we really enjoyed staying the night. Many thanks for helping whenever we had questions, and thank you for the thoughtful welcome.",
       socialTitle: "Follow and Book",
       btnAirbnb: "Airbnb",
       btnInstagram: "Instagram",
@@ -80,6 +87,13 @@
       labelGuests: "عدد الضيوف",
       submitBooking: "احجز عبر واتساب",
       galleryTitle: "معرض الصور",
+      reviewsTitle: "آراء ضيوفنا",
+      reviewGuest: "ضيف ماربيلا",
+      review1: "صراحة المكان جدا جميل وشرح ومريح، والجلسات والضيافة ولا أروع، غير النظافة والترتيب. لفينا مزارع كثير بس ما شاء الله مزرعتكم غير وأكيد رح نعيدها.",
+      review2: "جزاك الله خير على الشاليه الأكثر من رائع، والكل يسأل عنه.",
+      review3: "مشكور وجزاك الله خير يا خوي، وإن شاء الله رح نكون زبائن دائمين عندك.",
+      review4: "من أحلى وأرقى المزارع اللي رحتها في حياتي، الترتيب والتنظيم والديكور يفتح النفس، وتعامل أكثر من رائع. كل شيء كان أجمل مما تخيلت.",
+      review5: "المكان جميل جدا واستمتعنا كثيرا بالمبيت. شكرا جزيلا على المساعدة الدائمة وعلى الضيافة اللطيفة.",
       socialTitle: "تابعنا واحجز",
       btnAirbnb: "Airbnb",
       btnInstagram: "Instagram",
@@ -389,6 +403,61 @@
       galleryOffset = (galleryOffset + 2) % galleryPhotos.length;
       renderGallerySlots();
     }, 2000);
+  }
+
+  // Guest reviews auto-sliding horizontal carousel
+  const reviewsTrack = document.getElementById("reviewsTrack");
+  const reviewDots = document.querySelectorAll("#reviewsDots .review-dot");
+  const reviewsSlider = document.getElementById("reviewsSlider");
+  let reviewIndex = 0;
+  let reviewTimer = null;
+
+  function updateReviewsPosition() {
+    if (!reviewsTrack) return;
+    const isRtl = htmlEl.dir === "rtl";
+    const shift = isRtl ? reviewIndex * 100 : -reviewIndex * 100;
+    reviewsTrack.style.transform = `translateX(${shift}%)`;
+    reviewDots.forEach((dot, idx) => {
+      dot.classList.toggle("is-active", idx === reviewIndex);
+    });
+  }
+
+  function startReviewsAutoSlide() {
+    if (!reviewsTrack || reviewDots.length === 0) return;
+    if (reviewTimer) window.clearInterval(reviewTimer);
+    reviewTimer = window.setInterval(() => {
+      reviewIndex = (reviewIndex + 1) % reviewDots.length;
+      updateReviewsPosition();
+    }, 3500);
+  }
+
+  if (reviewsTrack && reviewDots.length > 0) {
+    reviewDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        const idx = parseInt(dot.getAttribute("data-slide"), 10);
+        if (!Number.isNaN(idx)) {
+          reviewIndex = idx;
+          updateReviewsPosition();
+          startReviewsAutoSlide();
+        }
+      });
+    });
+
+    if (reviewsSlider) {
+      reviewsSlider.addEventListener("mouseenter", () => {
+        if (reviewTimer) window.clearInterval(reviewTimer);
+      });
+      reviewsSlider.addEventListener("mouseleave", startReviewsAutoSlide);
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.setTimeout(updateReviewsPosition, 160);
+      });
+    });
+
+    updateReviewsPosition();
+    startReviewsAutoSlide();
   }
 
   // Scroll reveal observer

@@ -934,6 +934,83 @@ html[dir="rtl"] .section-title {
 }
 
 /* ==========================================================================
+   Guest Reviews Auto-Sliding Carousel
+   ========================================================================== */
+
+.reviews-slider {
+  width: 100%;
+}
+
+.reviews-viewport {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.reviews-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.review-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  background-color: var(--surface-white);
+  border: 1.5px solid var(--border-sand);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.review-quote {
+  font-size: clamp(1.02rem, 3.6vw, 1.24rem);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text-dark);
+  max-width: 580px;
+}
+
+.review-author {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  background-color: var(--sun);
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+}
+
+.reviews-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.review-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background-color: var(--border-sand);
+  cursor: pointer;
+  padding: 0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.review-dot.is-active {
+  width: 28px;
+  background-color: var(--coral);
+}
+
+/* ==========================================================================
    Platforms & Social Media
    ========================================================================== */
 
