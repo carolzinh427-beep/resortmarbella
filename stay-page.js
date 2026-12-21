@@ -663,7 +663,7 @@
   const mediaStage = document.getElementById("mediaStage");
   let activeMediaIndex = 0;
 
-  function renderActiveMedia(index) {
+  function renderActiveMedia(index, shouldScrollThumb) {
     if (!mediaItems.length) return;
     activeMediaIndex = (index + mediaItems.length) % mediaItems.length;
     const item = mediaItems[activeMediaIndex];
@@ -676,6 +676,7 @@
           stageVideo.src = item.src;
           stageVideo.poster = item.poster || "";
           stageVideo.setAttribute("data-src", item.src);
+          stageVideo.load();
         }
       }
     } else {
@@ -704,8 +705,9 @@
         const isActive = idx === activeMediaIndex;
         btn.classList.toggle("is-active", isActive);
         btn.setAttribute("aria-selected", String(isActive));
-        if (isActive) {
-          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        if (isActive && shouldScrollThumb) {
+          const targetLeft = btn.offsetLeft - (mediaThumbs.clientWidth / 2) + (btn.clientWidth / 2);
+          mediaThumbs.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
         }
       });
     }
@@ -734,22 +736,22 @@
         btn.appendChild(badge);
       }
 
-      btn.addEventListener("click", () => renderActiveMedia(idx));
+      btn.addEventListener("click", () => renderActiveMedia(idx, true));
       mediaThumbs.appendChild(btn);
     });
 
     if (mediaPrev) {
-      mediaPrev.addEventListener("click", () => renderActiveMedia(activeMediaIndex - 1));
+      mediaPrev.addEventListener("click", () => renderActiveMedia(activeMediaIndex - 1, true));
     }
 
     if (mediaNext) {
-      mediaNext.addEventListener("click", () => renderActiveMedia(activeMediaIndex + 1));
+      mediaNext.addEventListener("click", () => renderActiveMedia(activeMediaIndex + 1, true));
     }
 
     document.addEventListener("keydown", (event) => {
       if (noticesModal && noticesModal.classList.contains("is-open")) return;
-      if (event.key === "ArrowRight") renderActiveMedia(activeMediaIndex + 1);
-      if (event.key === "ArrowLeft") renderActiveMedia(activeMediaIndex - 1);
+      if (event.key === "ArrowRight") renderActiveMedia(activeMediaIndex + 1, true);
+      if (event.key === "ArrowLeft") renderActiveMedia(activeMediaIndex - 1, true);
     });
 
     if (mediaStage) {
@@ -760,13 +762,13 @@
       mediaStage.addEventListener("touchend", (e) => {
         const deltaX = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(deltaX) > 45) {
-          if (deltaX < 0) renderActiveMedia(activeMediaIndex + 1);
-          else renderActiveMedia(activeMediaIndex - 1);
+          if (deltaX < 0) renderActiveMedia(activeMediaIndex + 1, true);
+          else renderActiveMedia(activeMediaIndex - 1, true);
         }
       }, { passive: true });
     }
 
-    renderActiveMedia(0);
+    renderActiveMedia(0, false);
   }
 
   // Scroll reveal observer
