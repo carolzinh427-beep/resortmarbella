@@ -10,6 +10,7 @@
       brandName: "Marbella Resort",
       navStays: "Our Stays",
       navBook: "Reserve",
+      navGallery: "Gallery",
       navSocial: "Platforms",
       navLocation: "Location",
       langButton: "العربية",
@@ -31,6 +32,7 @@
       labelCheckOut: "Check-out Date",
       labelGuests: "Guests",
       submitBooking: "Book via WhatsApp",
+      galleryTitle: "Gallery",
       socialTitle: "Follow and Book",
       btnAirbnb: "Airbnb",
       btnInstagram: "Instagram",
@@ -55,6 +57,7 @@
       brandName: "استراحات ماربيلا",
       navStays: "استراحاتنا",
       navBook: "احجز إقامتك",
+      navGallery: "معرض الصور",
       navSocial: "تابعنا واحجز",
       navLocation: "الموقع",
       langButton: "English",
@@ -76,6 +79,7 @@
       labelCheckOut: "تاريخ الخروج",
       labelGuests: "عدد الضيوف",
       submitBooking: "احجز عبر واتساب",
+      galleryTitle: "معرض الصور",
       socialTitle: "تابعنا واحجز",
       btnAirbnb: "Airbnb",
       btnInstagram: "Instagram",
@@ -337,6 +341,54 @@
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(messageLines.join("\n"))}`;
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
+  }
+
+  // Playful 2x2 auto-rotating gallery (every 2 seconds)
+  const galleryPhotos = [
+    { src: "assets/gallery-1.jpg", alt: "Marbella Resort Pool" },
+    { src: "assets/gallery-2.jpg", alt: "Marbella Resort Night Arch" },
+    { src: "assets/gallery-3.jpg", alt: "Marbella Resort Arabian Horse" },
+    { src: "assets/gallery-4.jpg", alt: "Marbella Resort Amenities" },
+    { src: "assets/gallery-5.jpg", alt: "Marbella Resort Courtyard" },
+    { src: "assets/gallery-6.jpg", alt: "Marbella Resort Lounge" },
+    { src: "assets/gallery-7.jpg", alt: "Marbella Resort Poolside" }
+  ];
+
+  // Preload gallery images for instant 2-second swaps
+  galleryPhotos.forEach((photo) => {
+    const preload = new Image();
+    preload.src = photo.src;
+  });
+
+  const galleryImgs = document.querySelectorAll("#galleryGrid .gallery-img");
+  if (galleryImgs.length === 4) {
+    let galleryOffset = 0;
+
+    function renderGallerySlots() {
+      galleryImgs.forEach((img, slotIndex) => {
+        const photo = galleryPhotos[(galleryOffset + slotIndex) % galleryPhotos.length];
+        window.setTimeout(() => {
+          img.classList.add("is-swapping");
+          window.setTimeout(() => {
+            img.src = photo.src;
+            img.alt = photo.alt;
+            img.classList.remove("is-swapping");
+          }, 220);
+        }, slotIndex * 70);
+      });
+    }
+
+    // Set initial 4 distinct photos
+    galleryImgs.forEach((img, slotIndex) => {
+      const photo = galleryPhotos[slotIndex % galleryPhotos.length];
+      img.src = photo.src;
+      img.alt = photo.alt;
+    });
+
+    window.setInterval(() => {
+      galleryOffset = (galleryOffset + 2) % galleryPhotos.length;
+      renderGallerySlots();
+    }, 2000);
   }
 
   // Scroll reveal observer

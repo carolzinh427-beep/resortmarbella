@@ -27,6 +27,7 @@
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="#stays" class="nav-link" data-i18n="navStays">Our Stays</a>
         <a href="#booking" class="nav-link" data-i18n="navBook">Reserve</a>
+        <a href="#gallery" class="nav-link" data-i18n="navGallery">Gallery</a>
         <a href="#social" class="nav-link" data-i18n="navSocial">Platforms</a>
         <a href="#location" class="nav-link" data-i18n="navLocation">Location</a>
       </nav>
@@ -51,6 +52,7 @@
     <nav class="mobile-menu-nav" aria-label="Mobile navigation">
       <a href="#stays" class="mobile-link" data-i18n="navStays">Our Stays</a>
       <a href="#booking" class="mobile-link" data-i18n="navBook">Reserve</a>
+      <a href="#gallery" class="mobile-link" data-i18n="navGallery">Gallery</a>
       <a href="#social" class="mobile-link" data-i18n="navSocial">Platforms</a>
       <a href="#location" class="mobile-link" data-i18n="navLocation">Location</a>
     </nav>
@@ -219,8 +221,48 @@
       </svg>
     </div>
 
+    <!-- Playful 2x2 Rotating Gallery Section -->
+    <section class="section section-cream" id="gallery">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal" data-i18n="galleryTitle">Gallery</h2>
+
+        <div class="gallery-grid reveal" id="galleryGrid">
+          <figure class="gallery-tile tile-1">
+            <div class="gallery-frame">
+              <img src="assets/gallery-1.jpg" alt="Marbella Resort Pool" class="gallery-img" loading="lazy">
+            </div>
+          </figure>
+          <figure class="gallery-tile tile-2">
+            <div class="gallery-frame">
+              <img src="assets/gallery-5.jpg" alt="Marbella Resort Courtyard" class="gallery-img" loading="lazy">
+            </div>
+          </figure>
+          <figure class="gallery-tile tile-3">
+            <div class="gallery-frame">
+              <img src="assets/gallery-6.jpg" alt="Marbella Resort Lounge" class="gallery-img" loading="lazy">
+            </div>
+          </figure>
+          <figure class="gallery-tile tile-4">
+            <div class="gallery-frame">
+              <img src="assets/gallery-7.jpg" alt="Marbella Resort Poolside" class="gallery-img" loading="lazy">
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Wave Divider -->
+    <div class="divider bg-cream" aria-hidden="true">
+      <svg class="wave-svg wave-back" viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#F7B538" d="M0,36 C320,72 640,4 960,40 C1200,66 1340,36 1440,28 L1440,72 L0,72 Z"></path>
+      </svg>
+      <svg class="wave-svg wave-front" viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#F3E8D0" d="M0,48 C300,14 660,72 1020,38 C1240,18 1360,34 1440,44 L1440,72 L0,72 Z"></path>
+      </svg>
+    </div>
+
     <!-- Platforms and Social Media Section -->
-    <section class="section section-cream" id="social">
+    <section class="section section-sand" id="social">
       <div class="container container-narrow">
         <h2 class="section-title reveal" data-i18n="socialTitle">Follow and Book</h2>
 
@@ -243,17 +285,17 @@
     </section>
 
     <!-- Animated Wave Divider -->
-    <div class="divider bg-cream" aria-hidden="true">
+    <div class="divider bg-sand" aria-hidden="true">
       <svg class="wave-svg wave-back" viewBox="0 0 1440 72" preserveAspectRatio="none">
         <path fill="#E86F5C" d="M0,36 C320,72 640,4 960,40 C1200,66 1340,36 1440,28 L1440,72 L0,72 Z"></path>
       </svg>
       <svg class="wave-svg wave-front" viewBox="0 0 1440 72" preserveAspectRatio="none">
-        <path fill="#F3E8D0" d="M0,48 C300,14 660,72 1020,38 C1240,18 1360,34 1440,44 L1440,72 L0,72 Z"></path>
+        <path fill="#FAF3E3" d="M0,48 C300,14 660,72 1020,38 C1240,18 1360,34 1440,44 L1440,72 L0,72 Z"></path>
       </svg>
     </div>
 
     <!-- Integrated Location Section -->
-    <section class="section section-sand" id="location">
+    <section class="section section-cream" id="location">
       <div class="container container-narrow">
         <h2 class="section-title reveal" data-i18n="locationTitle">Location</h2>
 
