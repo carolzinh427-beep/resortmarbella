@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF3E3">
+  <meta name="description" content="Marbella Resort in Al Ain, Abu Dhabi. Three private resorts with private pools, living areas, and event space.">
+  <title>Marbella Resort | Al Ain, Abu Dhabi</title>
+
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Fixed Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#hero" class="brand" aria-label="Marbella Resort Home">
+        <span class="brand-logo-wrap">
+          <img src="assets/logo.jpg" alt="Marbella Resort" class="brand-logo" width="44" height="44">
+        </span>
+        <span class="brand-name" data-i18n="brandName">Marbella Resort</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary">
+        <a href="#stays" class="nav-link" data-i18n="navStays">Our Stays</a>
+        <a href="#booking" class="nav-link" data-i18n="navBook">Reserve</a>
+        <a href="#social" class="nav-link" data-i18n="navSocial">Platforms</a>
+        <a href="#location" class="nav-link" data-i18n="navLocation">Location</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span class="lang-toggle-label" id="langToggleLabel">العربية</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+      <a href="#stays" class="mobile-link" data-i18n="navStays">Our Stays</a>
+      <a href="#booking" class="mobile-link" data-i18n="navBook">Reserve</a>
+      <a href="#social" class="mobile-link" data-i18n="navSocial">Platforms</a>
+      <a href="#location" class="mobile-link" data-i18n="navLocation">Location</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <img src="assets/hero.jpg" alt="Marbella Resort private pool in Al Ain" class="hero-bg" width="1920" height="1080" fetchpriority="high">
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <h1 class="hero-title" data-i18n="heroTitle">Marbella Resort</h1>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-coral btn-hero" data-i18n="heroBook">Book</a>
+          <a href="#location" class="btn btn-teal btn-hero" data-i18n="heroLocation">Location</a>
+        </div>
+      </div>
+
+      <!-- Animated Tropical Wave Divider -->
+      <div class="divider divider-hero" aria-hidden="true">
+        <svg class="wave-svg wave-back" viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path fill="#F7B538" d="M0,48 C240,86 480,10 720,48 C960,86 1200,10 1440,48 L1440,90 L0,90 Z"></path>
+        </svg>
+        <svg class="wave-svg wave-front" viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path fill="#FAF3E3" d="M0,56 C320,16 640,88 960,44 C1180,14 1340,34 1440,56 L1440,90 L0,90 Z"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Our Stays Section -->
+    <section class="section section-cream" id="stays">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="staysTitle">Our Stays</h2>
+
+        <div class="stays-grid">
+          <!-- Stay 1 -->
+          <article class="stay-card reveal">
+            <div class="stay-media">
+              <img src="assets/stay-1.jpg" alt="Marbella 1 Private Pool" class="stay-img" width="800" height="600" loading="lazy">
+            </div>
+            <div class="stay-body">
+              <h3 class="stay-name" data-i18n="stay1Name">Marbella 1</h3>
+              <ul class="stay-features">
+                <li data-i18n="featPool">Private Pools</li>
+                <li data-i18n="featLiving">Living Areas</li>
+                <li data-i18n="featEvents">Event Space</li>
+              </ul>
+              <button type="button" class="btn btn-teal btn-card" data-select-stay="Marbella 1" data-i18n="selectStay">Reserve</button>
+            </div>
+          </article>
+
+          <!-- Stay 2 -->
+          <article class="stay-card reveal">
+            <div class="stay-media">
+              <img src="assets/stay-2.jpg" alt="Marbella 2 Living Area" class="stay-img" width="800" height="600" loading="lazy">
+            </div>
+            <div class="stay-body">
+              <h3 class="stay-name" data-i18n="stay2Name">Marbella 2</h3>
+              <ul class="stay-features">
+                <li data-i18n="featPool">Private Pools</li>
+                <li data-i18n="featLiving">Living Areas</li>
+                <li data-i18n="featEvents">Event Space</li>
+              </ul>
+              <button type="button" class="btn btn-teal btn-card" data-select-stay="Marbella 2" data-i18n="selectStay">Reserve</button>
+            </div>
+          </article>
+
+          <!-- Stay 3 -->
+          <article class="stay-card reveal">
+            <div class="stay-media">
+              <img src="assets/stay-3.jpg" alt="Marbella 3 Event Courtyard" class="stay-img" width="800" height="600" loading="lazy">
+            </div>
+            <div class="stay-body">
+              <h3 class="stay-name" data-i18n="stay3Name">Marbella 3</h3>
+              <ul class="stay-features">
+                <li data-i18n="featPool">Private Pools</li>
+                <li data-i18n="featLiving">Living Areas</li>
+                <li data-i18n="featEvents">Event Space</li>
+              </ul>
+              <button type="button" class="btn btn-teal btn-card" data-select-stay="Marbella 3" data-i18n="selectStay">Reserve</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="license-note reveal" data-i18n="licenseNote">
+          Licensed by the Department of Culture and Tourism, Abu Dhabi, Al Ain
+        </p>
+      </div>
+    </section>
+
+    <!-- Animated Palm Silhouette Divider -->
+    <div class="divider divider-palm bg-cream" aria-hidden="true">
+      <div class="palm-strip">
+        <svg class="palm-icon palm-left" viewBox="0 0 64 64" width="44" height="44">
+          <path fill="#1D8A82" d="M31 60h4V31h-4v29zM33 30c-4-9-13-14-23-12 6 3 10 7 12 13 3-1 7-1 11-1zm0 0c4-9 13-14 23-12-6 3-10 7-12 13-3-1-7-1-11-1zm0-1c-7-6-16-6-23 0 6-1 12 1 16 5 2-2 4-4 7-5zm0 0c7-6 16-6 23 0-6-1-12 1-16 5-2-2-4-4-7-5zm0-2c-3-8-1-16 5-21-1 6 0 12 3 17-3 1-6 2-8 4zm0 0c3-8 1-16-5-21 1 6 0 12-3 17 3 1 6 2 8 4z"></path>
+        </svg>
+        <span class="palm-line"></span>
+        <svg class="palm-sun" viewBox="0 0 32 32" width="22" height="22">
+          <circle cx="16" cy="16" r="10" fill="#F7B538"></circle>
+        </svg>
+        <span class="palm-line"></span>
+        <svg class="palm-icon palm-right" viewBox="0 0 64 64" width="44" height="44">
+          <path fill="#1D8A82" d="M31 60h4V31h-4v29zM33 30c-4-9-13-14-23-12 6 3 10 7 12 13 3-1 7-1 11-1zm0 0c4-9 13-14 23-12-6 3-10 7-12 13-3-1-7-1-11-1zm0-1c-7-6-16-6-23 0 6-1 12 1 16 5 2-2 4-4 7-5zm0 0c7-6 16-6 23 0-6-1-12 1-16 5-2-2-4-4-7-5zm0-2c-3-8-1-16 5-21-1 6 0 12 3 17-3 1-6 2-8 4zm0 0c3-8 1-16-5-21 1 6 0 12-3 17 3 1 6 2 8 4z"></path>
+        </svg>
+      </div>
+      <svg class="wave-svg wave-transition" viewBox="0 0 1440 64" preserveAspectRatio="none">
+        <path fill="#F3E8D0" d="M0,32 C360,64 720,0 1080,32 C1260,48 1360,40 1440,32 L1440,64 L0,64 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Direct WhatsApp Booking Section -->
+    <section class="section section-sand" id="booking">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal" data-i18n="bookingTitle">Make a Reservation</h2>
+
+        <form class="booking-form reveal" id="bookingForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field form-field-full">
+              <label for="staySelect" class="form-label" data-i18n="labelStay">Select Stay</label>
+              <select id="staySelect" name="stay" class="form-control" required>
+                <option value="Marbella 1" data-i18n="stay1Name">Marbella 1</option>
+                <option value="Marbella 2" data-i18n="stay2Name">Marbella 2</option>
+                <option value="Marbella 3" data-i18n="stay3Name">Marbella 3</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="checkIn" class="form-label" data-i18n="labelCheckIn">Check-in Date</label>
+              <input type="date" id="checkIn" name="checkIn" class="form-control" required>
+            </div>
+
+            <div class="form-field">
+              <label for="checkOut" class="form-label" data-i18n="labelCheckOut">Check-out Date</label>
+              <input type="date" id="checkOut" name="checkOut" class="form-control" required>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="guests" class="form-label" data-i18n="labelGuests">Guests</label>
+              <div class="stepper">
+                <button type="button" class="stepper-btn" id="guestsMinus" aria-label="Decrease guests">-</button>
+                <input type="number" id="guests" name="guests" class="stepper-input" value="4" min="1" max="50" required>
+                <button type="button" class="stepper-btn" id="guestsPlus" aria-label="Increase guests">+</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-coral btn-submit" data-i18n="submitBooking">Book via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Animated Wave Divider -->
+    <div class="divider bg-sand" aria-hidden="true">
+      <svg class="wave-svg wave-back" viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#1D8A82" d="M0,40 C280,8 560,72 840,36 C1120,0 1300,48 1440,32 L1440,72 L0,72 Z"></path>
+      </svg>
+      <svg class="wave-svg wave-front" viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#FAF3E3" d="M0,48 C360,12 720,72 1080,36 C1260,18 1360,28 1440,42 L1440,72 L0,72 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Platforms and Social Media Section -->
+    <section class="section section-cream" id="social">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal" data-i18n="socialTitle">Follow and Book</h2>
+
+        <div class="social-grid reveal">
+          <a href="https://www.airbnb.com/h/resortmarbella?utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener noreferrer" class="platform-btn platform-airbnb">
+            <svg class="platform-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path fill="currentColor" d="M12 2.25c-1.5 0-2.78 1.05-3.68 2.86L4.1 13.73c-.76 1.56-.88 3.22-.33 4.55.56 1.35 1.72 2.22 3.27 2.45 1.88.28 3.63-.68 4.96-2.36 1.33 1.68 3.08 2.64 4.96 2.36 1.55-.23 2.71-1.1 3.27-2.45.55-1.33.43-2.99-.33-4.55l-4.22-8.62C14.78 3.3 13.5 2.25 12 2.25zm0 1.8c.76 0 1.55.66 2.13 1.85l4.18 8.55c.54 1.1.64 2.28.26 3.19-.33.8-.98 1.28-1.91 1.42-1.28.19-2.55-.52-3.64-1.98.68-1.1 1.05-2.2 1.05-3.17 0-1.48-.93-2.51-2.07-2.51s-2.07 1.03-2.07 2.51c0 .97.37 2.07 1.05 3.17-1.09 1.46-2.36 2.17-3.64 1.98-.93-.14-1.58-.62-1.91-1.42-.38-.91-.28-2.09.26-3.19l4.18-8.55C10.45 4.71 11.24 4.05 12 4.05zm0 9.15c.27 0 .45.28.45.71 0 .56-.21 1.24-.45 1.7-.24-.46-.45-1.14-.45-1.7 0-.43.18-.71.45-.71z"></path>
+            </svg>
+            <span class="platform-label" data-i18n="btnAirbnb">Airbnb</span>
+          </a>
+
+          <a href="https://www.instagram.com/resortmarbella/" target="_blank" rel="noopener noreferrer" class="platform-btn platform-instagram">
+            <svg class="platform-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path>
+            </svg>
+            <span class="platform-label" data-i18n="btnInstagram">Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Wave Divider -->
+    <div class="divider bg-cream" aria-hidden="true">
+      <svg class="wave-svg wave-back" viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#E86F5C" d="M0,36 C320,72 640,4 960,40 C1200,66 1340,36 1440,28 L1440,72 L0,72 Z"></path>
+      </svg>
+      <svg class="wave-svg wave-front" viewBox="0 0 1440 72" preserveAspectRatio="none">
+        <path fill="#F3E8D0" d="M0,48 C300,14 660,72 1020,38 C1240,18 1360,34 1440,44 L1440,72 L0,72 Z"></path>
+      </svg>
+    </div>
+
+    <!-- Integrated Location Section -->
+    <section class="section section-sand" id="location">
+      <div class="container container-narrow">
+        <h2 class="section-title reveal" data-i18n="locationTitle">Location</h2>
+
+        <div class="map-card reveal">
+          <div class="map-frame-wrap">
+            <iframe
+              class="map-frame"
+              title="Marbella Resort Al Ain Map"
+              src="https://maps.google.com/maps?q=Al%20Ain%2C%20Abu%20Dhabi&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="map-footer">
+            <a href="https://maps.app.goo.gl/SKsM9y2FXYXxD19U8" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-maps" data-i18n="btnMaps">
+              Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="footer">
+    <div class="footer-accent" aria-hidden="true"></div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo-wrap">
+          <img src="assets/logo.jpg" alt="Marbella Resort" class="footer-logo" width="40" height="40" loading="lazy">
+        </span>
+        <span class="footer-place" data-i18n="footerPlace">Al Ain, Abu Dhabi</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footerLicense">Licensed by DCT Abu Dhabi</span>
+        <span data-i18n="footerCopy">© 2026 Marbella Resort</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/971566222566" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp" data-i18n-aria="waAria">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+      <path fill="#FFFFFF" d="M16.01 4C9.38 4 4 9.38 4 16.01c0 2.12.55 4.18 1.6 6L4 28l6.18-1.58a11.96 11.96 0 0 0 5.83 1.5h.01c6.62 0 12-5.38 12-12.01C28.02 9.38 22.64 4 16.01 4zm6.99 17.07c-.29.83-1.71 1.59-2.37 1.69-.6.09-1.38.13-2.23-.14-.52-.17-1.18-.39-2.03-.76-3.57-1.54-5.9-5.15-6.08-5.39-.18-.24-1.45-1.93-1.45-3.68 0-1.75.92-2.61 1.24-2.97.33-.35.71-.44.95-.44.24 0 .47 0 .68.01.22.01.51-.08.8.61.3.71 1.01 2.46 1.1 2.64.09.18.15.38.03.62-.12.24-.18.38-.36.59-.18.21-.38.46-.53.62-.18.18-.36.37-.15.73.21.35.92 1.52 1.98 2.46 1.36 1.21 2.51 1.59 2.87 1.77.35.18.56.15.77-.09.21-.24.89-1.04 1.13-1.39.24-.35.47-.3.8-.18.33.12 2.07.98 2.43 1.16.35.18.59.27.68.41.09.15.09.86-.21 1.69z"></path>
+    </svg>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
