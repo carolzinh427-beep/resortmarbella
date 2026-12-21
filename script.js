@@ -68,7 +68,7 @@
       navSocial: "تابعنا واحجز",
       navLocation: "الموقع",
       langButton: "English",
-      heroTitle: "استراحات ماربيلا",
+      heroTitle: "Marbella Resort",
       heroBook: "احجز",
       heroLocation: "الموقع",
       staysTitle: "استراحاتنا",

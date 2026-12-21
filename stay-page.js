@@ -4,6 +4,53 @@
   const WHATSAPP_NUMBER = "971566222566";
   const stayId = document.body.getAttribute("data-stay-id") || "marbella-1";
 
+  const stayMedia = {
+    "marbella-1": [
+      { type: "video", src: "assets/marbella-1/video.mp4", poster: "assets/marbella-1/photo-1.jpg", alt: "Marbella 1 Video" },
+      { type: "image", src: "assets/marbella-1/photo-1.jpg", alt: "Marbella 1 Private Pool" },
+      { type: "image", src: "assets/marbella-1/photo-2.jpg", alt: "Marbella 1 Outdoor Seating" },
+      { type: "image", src: "assets/marbella-1/photo-3.jpg", alt: "Marbella 1 Shaded Kids Area" },
+      { type: "image", src: "assets/marbella-1/photo-4.jpg", alt: "Marbella 1 Living Room" },
+      { type: "image", src: "assets/marbella-1/photo-5.jpg", alt: "Marbella 1 Pergola Lighting" },
+      { type: "image", src: "assets/marbella-1/photo-6.jpg", alt: "Marbella 1 Pool Waterfall" },
+      { type: "image", src: "assets/marbella-1/photo-7.jpg", alt: "Marbella 1 Sunken Lounge" },
+      { type: "image", src: "assets/marbella-1/photo-8.jpg", alt: "Marbella 1 Pool Deck" },
+      { type: "image", src: "assets/marbella-1/photo-9.jpg", alt: "Marbella 1 Play Area" }
+    ],
+    "marbella-2": [
+      { type: "video", src: "assets/marbella-2/video.mp4", poster: "assets/marbella-2/photo-4.jpg", alt: "Marbella 2 Video" },
+      { type: "image", src: "assets/marbella-2/photo-4.jpg", alt: "Marbella 2 Private Pool" },
+      { type: "image", src: "assets/marbella-2/photo-6.jpg", alt: "Marbella 2 Dining and Kitchen" },
+      { type: "image", src: "assets/marbella-2/photo-8.jpg", alt: "Marbella 2 Living Area" },
+      { type: "image", src: "assets/marbella-2/photo-1.jpg", alt: "Marbella 2 Bedroom" },
+      { type: "image", src: "assets/marbella-2/photo-2.jpg", alt: "Marbella 2 En-suite Bathroom" },
+      { type: "image", src: "assets/marbella-2/photo-3.jpg", alt: "Marbella 2 Outdoor Seating" },
+      { type: "image", src: "assets/marbella-2/photo-5.jpg", alt: "Marbella 2 Outdoor Shower" },
+      { type: "image", src: "assets/marbella-2/photo-7.jpg", alt: "Marbella 2 Stone Feature" },
+      { type: "image", src: "assets/marbella-2/photo-9.png", alt: "Marbella 2 Play Area" },
+      { type: "image", src: "assets/marbella-2/photo-10.png", alt: "Marbella 2 Spacious Majlis" },
+      { type: "image", src: "assets/marbella-2/photo-11.png", alt: "Marbella 2 Preparation Kitchen" }
+    ],
+    "marbella-3": [
+      { type: "video", src: "assets/marbella-3/video.mp4", poster: "assets/marbella-3/photo-1.jpg", alt: "Marbella 3 Video" },
+      { type: "image", src: "assets/marbella-3/photo-1.jpg", alt: "Marbella 3 Evening Pool" },
+      { type: "image", src: "assets/marbella-3/photo-2.jpg", alt: "Marbella 3 Pool Waterfall" },
+      { type: "image", src: "assets/marbella-3/photo-3.jpg", alt: "Marbella 3 Evening Majlis" },
+      { type: "image", src: "assets/marbella-3/photo-4.jpg", alt: "Marbella 3 Sunset Pool" },
+      { type: "image", src: "assets/marbella-2/photo-4.jpg", alt: "Marbella 3 Private Pool" },
+      { type: "image", src: "assets/marbella-2/photo-6.jpg", alt: "Marbella 3 Dining and Kitchen" },
+      { type: "image", src: "assets/marbella-2/photo-8.jpg", alt: "Marbella 3 Living Area" },
+      { type: "image", src: "assets/marbella-2/photo-1.jpg", alt: "Marbella 3 Bedroom" },
+      { type: "image", src: "assets/marbella-2/photo-2.jpg", alt: "Marbella 3 En-suite Bathroom" },
+      { type: "image", src: "assets/marbella-2/photo-3.jpg", alt: "Marbella 3 Outdoor Seating" },
+      { type: "image", src: "assets/marbella-2/photo-5.jpg", alt: "Marbella 3 Outdoor Shower" },
+      { type: "image", src: "assets/marbella-2/photo-7.jpg", alt: "Marbella 3 Stone Feature" },
+      { type: "image", src: "assets/marbella-2/photo-9.png", alt: "Marbella 3 Play Area" },
+      { type: "image", src: "assets/marbella-2/photo-10.png", alt: "Marbella 3 Spacious Majlis" },
+      { type: "image", src: "assets/marbella-2/photo-11.png", alt: "Marbella 3 Preparation Kitchen" }
+    ]
+  };
+
   const stayData = {
     "marbella-1": {
       en: {
@@ -322,7 +369,7 @@
     const ui = uiText[lang] || uiText.en;
 
     document.title = stay.pageTitle;
-    if (stayTitleEl) stayTitleEl.textContent = stay.name;
+    if (stayTitleEl) stayTitleEl.textContent = (stayData[stayId] || stayData["marbella-1"]).en.name;
     if (stayLocationEl) stayLocationEl.textContent = stay.location;
     if (stayCapacityEl) stayCapacityEl.textContent = stay.capacity;
 
@@ -603,6 +650,123 @@
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
+  }
+
+  // Professional Media Stage + Horizontal Thumbnail Strip
+  const mediaItems = stayMedia[stayId] || stayMedia["marbella-1"];
+  const stageVideo = document.getElementById("stageVideo");
+  const stageImg = document.getElementById("stageImg");
+  const mediaCounter = document.getElementById("mediaCounter");
+  const mediaThumbs = document.getElementById("mediaThumbs");
+  const mediaPrev = document.getElementById("mediaPrev");
+  const mediaNext = document.getElementById("mediaNext");
+  const mediaStage = document.getElementById("mediaStage");
+  let activeMediaIndex = 0;
+
+  function renderActiveMedia(index) {
+    if (!mediaItems.length) return;
+    activeMediaIndex = (index + mediaItems.length) % mediaItems.length;
+    const item = mediaItems[activeMediaIndex];
+
+    if (item.type === "video") {
+      if (stageImg) stageImg.hidden = true;
+      if (stageVideo) {
+        stageVideo.hidden = false;
+        if (stageVideo.getAttribute("data-src") !== item.src) {
+          stageVideo.src = item.src;
+          stageVideo.poster = item.poster || "";
+          stageVideo.setAttribute("data-src", item.src);
+        }
+      }
+    } else {
+      if (stageVideo) {
+        stageVideo.pause();
+        stageVideo.hidden = true;
+      }
+      if (stageImg) {
+        stageImg.classList.add("is-fading");
+        stageImg.hidden = false;
+        stageImg.src = item.src;
+        stageImg.alt = item.alt;
+        window.requestAnimationFrame(() => {
+          stageImg.classList.remove("is-fading");
+        });
+      }
+    }
+
+    if (mediaCounter) {
+      mediaCounter.textContent = `${activeMediaIndex + 1} / ${mediaItems.length}`;
+    }
+
+    if (mediaThumbs) {
+      const buttons = mediaThumbs.querySelectorAll(".media-thumb");
+      buttons.forEach((btn, idx) => {
+        const isActive = idx === activeMediaIndex;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+        if (isActive) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      });
+    }
+  }
+
+  if (mediaThumbs && mediaItems.length > 0) {
+    mediaThumbs.innerHTML = "";
+    mediaItems.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "media-thumb" + (idx === 0 ? " is-active" : "");
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", String(idx === 0));
+      btn.setAttribute("aria-label", item.alt);
+
+      const thumbImg = document.createElement("img");
+      thumbImg.src = item.type === "video" ? item.poster : item.src;
+      thumbImg.alt = item.alt;
+      thumbImg.loading = "lazy";
+      btn.appendChild(thumbImg);
+
+      if (item.type === "video") {
+        const badge = document.createElement("span");
+        badge.className = "media-thumb-play";
+        badge.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#FFFFFF" d="M8 5v14l11-7z"/></svg>';
+        btn.appendChild(badge);
+      }
+
+      btn.addEventListener("click", () => renderActiveMedia(idx));
+      mediaThumbs.appendChild(btn);
+    });
+
+    if (mediaPrev) {
+      mediaPrev.addEventListener("click", () => renderActiveMedia(activeMediaIndex - 1));
+    }
+
+    if (mediaNext) {
+      mediaNext.addEventListener("click", () => renderActiveMedia(activeMediaIndex + 1));
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (noticesModal && noticesModal.classList.contains("is-open")) return;
+      if (event.key === "ArrowRight") renderActiveMedia(activeMediaIndex + 1);
+      if (event.key === "ArrowLeft") renderActiveMedia(activeMediaIndex - 1);
+    });
+
+    if (mediaStage) {
+      let touchStartX = 0;
+      mediaStage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      mediaStage.addEventListener("touchend", (e) => {
+        const deltaX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) renderActiveMedia(activeMediaIndex + 1);
+          else renderActiveMedia(activeMediaIndex - 1);
+        }
+      }, { passive: true });
+    }
+
+    renderActiveMedia(0);
   }
 
   // Scroll reveal observer

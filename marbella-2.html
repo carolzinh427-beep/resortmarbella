@@ -77,45 +77,22 @@
       <div class="container">
         <h2 class="section-title reveal" data-i18n="detailsTitle">Details</h2>
 
-        <div class="stay-video-wrap reveal">
-          <video class="stay-video" controls playsinline preload="metadata" poster="assets/marbella-2/photo-4.jpg">
-            <source src="assets/marbella-2/video.mp4" type="video/mp4">
-          </video>
-        </div>
-
-        <div class="stay-photos-grid stay-photos-grid-many reveal">
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-4.jpg" alt="Marbella 2 Private Pool" loading="lazy">
+        <div class="media-showcase reveal" id="mediaShowcase">
+          <div class="media-stage" id="mediaStage">
+            <video class="media-stage-video" id="stageVideo" controls playsinline preload="metadata" poster="assets/marbella-2/photo-4.jpg">
+              <source src="assets/marbella-2/video.mp4" type="video/mp4">
+            </video>
+            <img class="media-stage-img" id="stageImg" alt="Marbella 2" hidden>
+            <span class="media-counter" id="mediaCounter">1 / 12</span>
           </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-6.jpg" alt="Marbella 2 Dining and Kitchen" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-8.jpg" alt="Marbella 2 Living Area" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-1.jpg" alt="Marbella 2 Bedroom" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-2.jpg" alt="Marbella 2 En-suite Bathroom" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-3.jpg" alt="Marbella 2 Outdoor Seating" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-5.jpg" alt="Marbella 2 Outdoor Shower" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-7.jpg" alt="Marbella 2 Stone Feature" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-9.png" alt="Marbella 2 Play Area" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-10.png" alt="Marbella 2 Spacious Majlis" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/marbella-2/photo-11.png" alt="Marbella 2 Preparation Kitchen" loading="lazy">
+          <div class="media-controls-bar">
+            <button type="button" class="media-nav-btn" id="mediaPrev" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="media-thumbs" id="mediaThumbs" role="listbox" aria-label="Marbella 2 Media"></div>
+            <button type="button" class="media-nav-btn" id="mediaNext" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+            </button>
           </div>
         </div>
 

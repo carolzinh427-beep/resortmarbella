@@ -60,7 +60,7 @@
 
   <main class="stay-page-main">
     <section class="stay-hero">
-      <img src="assets/stay-3.jpg" alt="Marbella 3 Courtyard" class="stay-hero-bg">
+      <img src="assets/marbella-3/photo-1.jpg" alt="Marbella 3 Evening Pool" class="stay-hero-bg">
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container stay-hero-content">
         <h1 class="hero-title" id="stayTitle">Marbella 3</h1>
@@ -77,18 +77,22 @@
       <div class="container">
         <h2 class="section-title reveal" data-i18n="detailsTitle">Details</h2>
 
-        <div class="stay-photos-grid reveal">
-          <div class="stay-photo-box">
-            <img src="assets/stay-3.jpg" alt="Marbella 3 Event Terrace" loading="lazy">
+        <div class="media-showcase reveal" id="mediaShowcase">
+          <div class="media-stage" id="mediaStage">
+            <video class="media-stage-video" id="stageVideo" controls playsinline preload="metadata" poster="assets/marbella-3/photo-1.jpg">
+              <source src="assets/marbella-3/video.mp4" type="video/mp4">
+            </video>
+            <img class="media-stage-img" id="stageImg" alt="Marbella 3" hidden>
+            <span class="media-counter" id="mediaCounter">1 / 16</span>
           </div>
-          <div class="stay-photo-box">
-            <img src="assets/gallery-5.jpg" alt="Marbella 3 Courtyard" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/gallery-3.jpg" alt="Marbella 3 Resort Experience" loading="lazy">
-          </div>
-          <div class="stay-photo-box">
-            <img src="assets/gallery-1.jpg" alt="Marbella 3 Pool" loading="lazy">
+          <div class="media-controls-bar">
+            <button type="button" class="media-nav-btn" id="mediaPrev" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="media-thumbs" id="mediaThumbs" role="listbox" aria-label="Marbella 3 Media"></div>
+            <button type="button" class="media-nav-btn" id="mediaNext" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+            </button>
           </div>
         </div>
 
