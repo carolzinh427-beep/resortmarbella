@@ -1238,6 +1238,23 @@ html[dir="rtl"] .section-title {
   gap: 10px;
 }
 
+.stay-video-wrap {
+  max-width: 720px;
+  margin-inline: auto;
+  margin-bottom: 24px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2.5px solid var(--teal);
+  background-color: var(--text-dark);
+}
+
+.stay-video {
+  display: block;
+  width: 100%;
+  max-height: 70svh;
+  background-color: var(--text-dark);
+}
+
 .stay-photos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1463,6 +1480,10 @@ html[dir="rtl"] .modal-title {
   .stay-photos-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
+  }
+
+  .stay-photos-grid-many {
+    grid-template-columns: repeat(3, 1fr);
   }
   .nav-links {
     display: flex;
